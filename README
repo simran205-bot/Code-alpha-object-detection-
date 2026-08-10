@@ -1,0 +1,242 @@
+# 🤖 AI Object Detection & Tracking
+
+A real-time object detection and tracking web application built using **Python, Flask, OpenCV, YOLO, and ByteTrack**.
+
+The application captures live video from a webcam, detects objects in real time, tracks detected objects across frames, and displays bounding boxes, object labels, and tracking IDs.
+
+---
+
+## 🚀 Features
+
+* 🎥 Real-time webcam video
+* 🔍 Real-time object detection
+* 📦 Bounding boxes around detected objects
+* 🏷️ Object labels
+* 🆔 Unique tracking IDs
+* 📊 Live detected-object counting
+* 🌐 Flask-based web interface
+* ⚡ Real-time tracking using ByteTrack
+* 🖥️ Browser-based video display
+
+---
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose                     |
+| ---------- | --------------------------- |
+| Python     | Main programming language   |
+| Flask      | Web application backend     |
+| OpenCV     | Webcam and video processing |
+| YOLO       | Object detection            |
+| ByteTrack  | Object tracking             |
+| HTML       | Frontend structure          |
+
+---
+
+## 📁 Project Structure
+
+```text
+AI-Object-Detection-Tracking/
+│
+├── app.py
+├── detect.py
+├── requirements.txt
+├── .gitignore
+│
+├── templates/
+│   └── index.html
+│
+└── yolov8n.pt
+```
+
+> The YOLO model file may be downloaded automatically depending on the model configuration.
+
+---
+
+## ⚙️ Installation
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/AI-Object-Detection-Tracking.git
+```
+
+Go into the project directory:
+
+```bash
+cd AI-Object-Detection-Tracking
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+Activate it on Windows:
+
+```powershell
+venv\Scripts\activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## ▶️ Run the Application
+
+Start the Flask application:
+
+```bash
+python app.py
+```
+
+You should see:
+
+```text
+Running on http://127.0.0.1:5000
+```
+
+Open your browser and visit:
+
+```text
+http://127.0.0.1:5000
+```
+
+Make sure your webcam is connected and available.
+
+---
+
+## 🔄 How It Works
+
+The application follows this pipeline:
+
+```text
+Webcam
+   ↓
+OpenCV
+   ↓
+Video Frame
+   ↓
+YOLO Object Detection
+   ↓
+ByteTrack Object Tracking
+   ↓
+Bounding Boxes + Labels + IDs
+   ↓
+Flask
+   ↓
+Web Browser
+```
+
+### Object Detection
+
+YOLO processes each webcam frame and identifies objects such as people, cars, bottles, chairs, laptops, and other supported classes.
+
+### Object Tracking
+
+ByteTrack assigns tracking IDs to detected objects.
+
+For example:
+
+```text
+Person → ID: 1
+Person → ID: 2
+Bottle → ID: 3
+```
+
+The tracking IDs allow the system to follow objects as they move through different video frames.
+
+---
+
+## 📊 Object Counting
+
+The application also maintains a live count of detected object classes.
+
+Example:
+
+```text
+Detected Objects
+
+person: 2
+bottle: 1
+chair: 3
+```
+
+The counts are provided through the Flask `/counts` endpoint.
+
+---
+
+## 🌐 Flask Routes
+
+| Route         | Purpose                        |
+| ------------- | ------------------------------ |
+| `/`           | Main web page                  |
+| `/video_feed` | Live processed video stream    |
+| `/counts`     | Current detected-object counts |
+
+---
+
+## 🎯 Assignment Requirements
+
+This project implements the following object detection and tracking requirements:
+
+* [x] Real-time video input using webcam
+* [x] OpenCV video processing
+* [x] Pre-trained object detection model
+* [x] Frame-by-frame object detection
+* [x] Bounding boxes
+* [x] Object labels
+* [x] Object tracking
+* [x] Tracking IDs
+* [x] Real-time browser display
+
+---
+
+## 🔮 Future Improvements
+
+Possible improvements include:
+
+* 📸 Screenshot capture
+* 📹 Video recording
+* 📂 Video file upload
+* 📈 Detection analytics
+* 🎨 Custom bounding-box colors
+* 🔔 Object detection alerts
+* 📊 Detection history
+* 📱 Improved responsive UI
+* 🔐 User authentication
+* ☁️ Cloud deployment
+
+---
+
+## 🧪 Example Output
+
+The application displays detected objects with labels and tracking IDs in real time.
+
+Example:
+
+```text
+Person ID: 1
+Person ID: 2
+Bottle ID: 3
+Laptop ID: 4
+```
+
+---
+
+## 👩‍💻 Author
+
+**Simran**
+
+Computer Science & Engineering
+
+---
+
+## 📄 License
+
+This project is created for educational and demonstration purposes.
